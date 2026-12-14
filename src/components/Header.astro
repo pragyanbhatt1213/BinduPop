@@ -1,0 +1,38 @@
+---
+import { SITE_CONFIG } from '../data/gallery';
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a href="#top" class="brand-mark">{SITE_CONFIG.brandName}</a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      aria-label="Toggle navigation menu"
+      data-nav-toggle
+    >
+      <span class="nav-toggle-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <nav id="site-navigation" class="site-nav" aria-label="Primary" data-site-nav>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#custom-orders" class="nav-link">Custom orders</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a
+        href={SITE_CONFIG.instagramUrl}
+        class="nav-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+---
+import { CUSTOM_ORDER_STEPS } from '../data/gallery';
+
+const segmentDots = Array.from({ length: 14 });
+---
+
+<section id="custom-orders" class="orders-section" aria-labelledby="orders-heading">
+  <div class="container">
+    <h2 id="orders-heading" class="section-heading">Made in your colours</h2>
+
+    <div class="orders-track-wrap" data-orders-section>
+      <div class="orders-line-grid" aria-hidden="true">
+        <div class="orders-line-segment">
+          <span class="orders-node" data-orders-dot></span>
+          {segmentDots.map(() => <span class="orders-dot" data-orders-dot></span>)}
+        </div>
+        <div class="orders-line-segment">
+          <span class="orders-node" data-orders-dot></span>
+          {segmentDots.map(() => <span class="orders-dot" data-orders-dot></span>)}
+        </div>
+        <div class="orders-line-segment orders-line-segment--end">
+          <span class="orders-node" data-orders-dot></span>
+        </div>
+      </div>
+
+      <div class="orders-grid">
+        {
+          CUSTOM_ORDER_STEPS.map((step) => (
+            <div class="order-step">
+              <h3 class="order-step-title">
+                {step.number}. {step.title}
+              </h3>
+              <p class="order-step-desc">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

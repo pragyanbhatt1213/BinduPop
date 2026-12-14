@@ -1,0 +1,46 @@
+---
+import { SITE_CONFIG } from '../data/gallery';
+import { buildWhatsAppHref } from '../utils/gallery';
+
+const whatsappHref = buildWhatsAppHref(SITE_CONFIG.whatsapp);
+const emailHref = `mailto:${SITE_CONFIG.email}`;
+---
+
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-inner">
+      <h2 id="contact-heading" class="contact-heading">Contact</h2>
+      <p class="contact-lead">
+        To buy a piece or order your own colours, send a message.
+      </p>
+
+      <p class="contact-detail">
+        <span>Email:</span>
+        <a href={emailHref} class="text-link">
+          {SITE_CONFIG.email}
+        </a>
+      </p>
+
+      <p class="contact-detail">
+        <span>WhatsApp:</span>
+        <a
+          href={whatsappHref}
+          class="text-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {SITE_CONFIG.whatsapp}
+        </a>
+      </p>
+
+      <a
+        href={SITE_CONFIG.instagramUrl}
+        class="btn btn-primary contact-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {SITE_CONFIG.instagramHandle} on Instagram
+      </a>
+    </div>
+  </div>
+</section>

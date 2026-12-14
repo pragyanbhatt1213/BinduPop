@@ -1,0 +1,87 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { GALLERY_ITEMS, SITE_CONFIG } from '../data/gallery';
+import { formatArtworkMeta } from '../utils/gallery';
+
+const lightboxEntries = await Promise.all(
+  GALLERY_ITEMS.map(async (item) => {
+    const fullWebp = await getImage({
+      src: item.image,
+      format: 'webp',
+      width: 1080,
+    });
+    const fullAvif = await getImage({
+      src: item.image,
+      format: 'avif',
+      width: 1080,
+    });
+    return {
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      meta: formatArtworkMeta(item.size, item.price),
+      alt: item.alt,
+      src: fullWebp.src,
+      avifSrc: fullAvif.src,
+      instagramUrl: SITE_CONFIG.instagramUrl,
+    };
+  })
+);
+---
+
+<section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
+  <div class="container">
+    <h2 id="gallery-heading" class="section-heading">Gallery</h2>
+
+    <div class="gallery-grid" data-gallery-grid>
+      {
+        GALLERY_ITEMS.map((item, index) => (
+          <article class="art-card" data-gallery-card>
+            <button
+              type="button"
+              class="art-card-trigger"
+              data-gallery-trigger
+              data-index={index}
+              aria-label={`View ${item.title} in full screen`}
+            >
+              <div class="art-card-media" data-card-media>
+                <Picture
+                  src={item.image}
+                  formats={['avif', 'webp']}
+                  widths={[380, 680, 1038]}
+                  sizes="(max-width: 680px) 92vw, (max-width: 960px) 45vw, 352px"
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="art-card-img"
+                />
+              </div>
+            </button>
+
+            <div class="art-card-body">
+              <h3 class="art-card-title">{item.title}</h3>
+              <p class="art-card-desc">{item.description}</p>
+              <p class="art-card-meta">
+                <span>{formatArtworkMeta(item.size, item.price)}</span>
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  class="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ask on Instagram
+                </a>
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="gallery-lightbox-data"
+    set:html={JSON.stringify(lightboxEntries)}
+  />
+</section>

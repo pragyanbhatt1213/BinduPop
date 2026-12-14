@@ -1,0 +1,30 @@
+{
+  "name": "bindupop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "clean": "node -e \"import('node:fs').then(fs=>{fs.rmSync('dist',{recursive:true,force:true});fs.rmSync('.astro',{recursive:true,force:true})})\"",
+    "lint": "astro sync && tsc --noEmit",
+    "test": "tsx --test src/utils/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "astro": "^6.4.8",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.14.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.0"
+  }
+}
